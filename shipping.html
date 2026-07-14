@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#ffffff; -webkit-font-smoothing:antialiased; }
+  * { box-sizing:border-box; }
+  a { text-decoration:none; color:inherit; }
+  a:hover { color:#7c3aed; }
+  @media (max-width: 760px) {
+    [style*="padding: 22px 8vw"] { flex-wrap: wrap !important; row-gap: 12px !important; padding: 16px 6vw !important; }
+    [style*="gap: 28px; font-size: 15px"] { flex-basis: 100% !important; order: 3 !important; justify-content: center !important; gap: 18px !important; font-size: 14px !important; }
+    h1 { font-size: 34px !important; line-height: 1.08 !important; }
+    [style*="padding: 72px 8vw 40px"] { padding: 44px 6vw 24px !important; }
+  }
+</style>
+<script src="cart-store.js"></script>
+</helmet>
+
+<div style="background:#ffffff;color:#0e1420;font-family:'IBM Plex Sans',sans-serif;min-height:100vh;">
+
+  <!-- nav -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 8vw;max-width:1600px;margin:0 auto;border-bottom:1px solid rgba(15,23,42,.06);">
+    <a href="index.html" style="display:flex;align-items:center;gap:11px;">
+      <img src="assets/primal-mark.png?v=7" alt="Primal Labs" style="height:30px;width:auto;display:block;">
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:.08em;">PRIMAL LABS</span>
+    </a>
+    <div style="display:flex;gap:28px;font-size:15px;color:#5b6472;">
+      <a href="index.html" style="cursor:pointer;">Home</a>
+      <a href="products.html" style="cursor:pointer;">Products</a>
+      <a href="testing.html" style="cursor:pointer;">Testing &amp; Quality</a>
+      <a href="contact.html" style="cursor:pointer;">Contact</a>
+    </div>
+    <a href="cart.html" style="font-size:14px;color:#0e1420;border:1px solid rgba(15,23,42,.14);padding:8px 18px;border-radius:999px;cursor:pointer;">Cart · {{ cart }}</a>
+  </div>
+
+  <!-- header -->
+  <div style="padding:72px 8vw 40px;max-width:1600px;margin:0 auto;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:-90px;right:6vw;width:360px;height:360px;background:radial-gradient(circle,rgba(124,58,237,.14),transparent 70%);pointer-events:none;"></div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.28em;color:#7c3aed;margin-bottom:18px;position:relative;">LEGAL</div>
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:52px;line-height:1.05;margin:0 0 14px;letter-spacing:-.02em;position:relative;">Shipping Policy</h1>
+    <p style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#9aa3b0;margin:0;position:relative;">Last updated: 13 July 2026</p>
+  </div>
+
+  <!-- reading column -->
+  <div style="max-width:860px;margin:0 auto;padding:8px 8vw 56px;">
+    <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0 0 30px;">This Shipping Policy explains how we process and deliver orders placed at primalpeplabs.com. All products ship from Australia. Delivery estimates below are guides only and are not guaranteed.</p>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">1. Order processing &amp; dispatch</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">Orders are processed on business days (Monday–Friday, excluding public holidays) and are generally dispatched within 48 hours of your order. You will receive an order confirmation with a reference number: <strong style="color:#0e1420;">Express orders begin with “EX”</strong> and <strong style="color:#0e1420;">standard postage orders begin with “DO”</strong>.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">2. Domestic shipping (Australia)</h2>
+      <ul style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;padding-left:22px;">
+        <li><strong style="color:#0e1420;">Standard post (DO)</strong> — estimated <strong style="color:#0e1420;">[3–7]</strong> business days.</li>
+        <li><strong style="color:#0e1420;">Express post (EX)</strong> — estimated <strong style="color:#0e1420;">[1–3]</strong> business days.</li>
+      </ul>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:10px 0 0;">Shipping options and costs are calculated and displayed at checkout before you pay.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">3. International shipping</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">We ship worldwide, except to any destinations we are unable to service or where prohibited by law <strong style="color:#0e1420;">[list any excluded countries]</strong>. International delivery is estimated at <strong style="color:#0e1420;">[7–21]</strong> business days depending on the destination and customs processing. Costs are shown at checkout.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">4. Customs, duties &amp; import compliance</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">International customers are responsible for any import duties, taxes, customs fees and clearance requirements in their country — these are not included in our prices or shipping charges. You are responsible for ensuring the products may be lawfully imported into your jurisdiction. Parcels may be delayed, inspected, or held by customs, which is outside our control.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">5. Tracking</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">Where tracking is available, tracking details will be provided by email once your order has been dispatched.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">6. Delivery estimates &amp; delays</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">Delivery timeframes are estimates only. We are not responsible for delays caused by carriers, customs, weather, or other events outside our control. If your order is significantly delayed, please contact us and we will help where we can.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">7. Incorrect or incomplete addresses</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">Please ensure your shipping address is correct and complete at checkout. We are not responsible for orders delayed, lost or returned due to an incorrect or incomplete address, and re-shipping may incur an additional charge.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">8. Lost or damaged in transit</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">If your order arrives damaged, or does not arrive within a reasonable time, please contact us within <strong style="color:#0e1420;">7 days</strong> of the expected or actual delivery date at <a href="mailto:Primalpeplabs@gmail.com" style="color:#7c3aed;">Primalpeplabs@gmail.com</a> with your order reference. Where a consumer guarantee under the Australian Consumer Law applies, we will provide an appropriate remedy — see our <a href="refunds.html" style="color:#7c3aed;">Refunds &amp; Returns Policy</a>.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">9. Risk &amp; title</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">Risk in the products passes to you on delivery. Title passes once payment has been received in full.</p>
+    </div>
+
+    <div style="margin-bottom:8px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">10. Contact</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">Questions about shipping? Contact us at <a href="mailto:Primalpeplabs@gmail.com" style="color:#7c3aed;">Primalpeplabs@gmail.com</a>.</p>
+    </div>
+  </div>
+
+  <!-- compliance band -->
+  <div style="max-width:1600px;margin:0 auto;padding:0 8vw 56px;">
+    <div style="border:1px solid rgba(124,58,237,.3);background:linear-gradient(90deg,rgba(124,58,237,.09),rgba(34,211,238,.05));border-radius:14px;padding:28px 32px;">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:#7c3aed;">RESEARCH USE ONLY</span>
+      <p style="margin:12px 0 0;font-size:14.5px;color:#4b5563;line-height:1.6;max-width:800px;">All products are sold <strong style="color:#0e1420;">for research purposes only</strong> and are <strong style="color:#0e1420;">not for human consumption</strong>. Not a drug, food, or dietary supplement. Not intended to diagnose, treat, cure or prevent any disease.</p>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div style="padding:44px 8vw;border-top:1px solid rgba(15,23,42,.06);max-width:1600px;margin:0 auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+      <a href="index.html" style="display:flex;align-items:center;gap:11px;">
+        <img src="assets/primal-mark.png?v=7" alt="Primal Labs" style="height:24px;width:auto;display:block;">
+        <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;letter-spacing:.06em;">PRIMAL LABS</span>
+      </a>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#9aa3b0;">© 2026 Primal Labs · For research use only · Not for human consumption</span>
+    </div>
+    <div style="display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;padding-top:20px;border-top:1px solid rgba(15,23,42,.06);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;">
+      <a href="privacy.html" style="color:#7a8494;cursor:pointer;">Privacy Policy</a>
+      <a href="terms.html" style="color:#7a8494;cursor:pointer;">Terms of Service</a>
+      <span style="color:#0e1420;">Shipping Policy</span>
+      <a href="refunds.html" style="color:#7a8494;cursor:pointer;">Refunds &amp; Returns</a>
+      <a href="legal.html" style="color:#7a8494;cursor:pointer;">Legal Notice</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {};
+  componentDidMount() { this._tryHook(); }
+  componentWillUnmount() { if (this._unsub) this._unsub(); }
+  _tryHook() {
+    if (window.PrimagenCart) {
+      this._unsub = window.PrimagenCart.subscribe(() => this.setState({ _tick: (this.state._tick || 0) + 1 }));
+      this.setState({ _tick: (this.state._tick || 0) + 1 });
+    } else { setTimeout(() => this._tryHook(), 50); }
+  }
+  renderVals() { return { cart: (window.PrimagenCart ? window.PrimagenCart.count() : 0) }; }
+}
+</script>
+</body>
+</html>

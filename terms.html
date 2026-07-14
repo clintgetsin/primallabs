@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#ffffff; -webkit-font-smoothing:antialiased; }
+  * { box-sizing:border-box; }
+  a { text-decoration:none; color:inherit; }
+  a:hover { color:#7c3aed; }
+  @media (max-width: 760px) {
+    [style*="padding: 22px 8vw"] { flex-wrap: wrap !important; row-gap: 12px !important; padding: 16px 6vw !important; }
+    [style*="gap: 28px; font-size: 15px"] { flex-basis: 100% !important; order: 3 !important; justify-content: center !important; gap: 18px !important; font-size: 14px !important; }
+    h1 { font-size: 34px !important; line-height: 1.08 !important; }
+    [style*="padding: 72px 8vw 40px"] { padding: 44px 6vw 24px !important; }
+  }
+</style>
+<script src="cart-store.js"></script>
+</helmet>
+
+<div style="background:#ffffff;color:#0e1420;font-family:'IBM Plex Sans',sans-serif;min-height:100vh;">
+
+  <!-- nav -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 8vw;max-width:1600px;margin:0 auto;border-bottom:1px solid rgba(15,23,42,.06);">
+    <a href="index.html" style="display:flex;align-items:center;gap:11px;">
+      <img src="assets/primal-mark.png?v=7" alt="Primal Labs" style="height:30px;width:auto;display:block;">
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:.08em;">PRIMAL LABS</span>
+    </a>
+    <div style="display:flex;gap:28px;font-size:15px;color:#5b6472;">
+      <a href="index.html" style="cursor:pointer;">Home</a>
+      <a href="products.html" style="cursor:pointer;">Products</a>
+      <a href="testing.html" style="cursor:pointer;">Testing &amp; Quality</a>
+      <a href="contact.html" style="cursor:pointer;">Contact</a>
+    </div>
+    <a href="cart.html" style="font-size:14px;color:#0e1420;border:1px solid rgba(15,23,42,.14);padding:8px 18px;border-radius:999px;cursor:pointer;">Cart · {{ cart }}</a>
+  </div>
+
+  <!-- header -->
+  <div style="padding:72px 8vw 40px;max-width:1600px;margin:0 auto;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:-90px;right:6vw;width:360px;height:360px;background:radial-gradient(circle,rgba(124,58,237,.14),transparent 70%);pointer-events:none;"></div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.28em;color:#7c3aed;margin-bottom:18px;position:relative;">LEGAL</div>
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:52px;line-height:1.05;margin:0 0 14px;letter-spacing:-.02em;position:relative;">Terms of Service</h1>
+    <p style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#9aa3b0;margin:0;position:relative;">Last updated: 13 July 2026</p>
+  </div>
+
+  <!-- reading column -->
+  <div style="max-width:860px;margin:0 auto;padding:8px 8vw 56px;">
+    <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0 0 30px;">These Terms of Service (“Terms”) govern your access to and use of primalpeplabs.com and any purchase you make from <strong style="color:#0e1420;">PRIMALPEPLABS</strong> (ABN <strong style="color:#0e1420;">[ABN]</strong>), trading as “Primal Labs” (“we”, “us”, “our”). By using this website or placing an order, you agree to these Terms. If you do not agree, please do not use the site or purchase from us.</p>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">1. Eligibility</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">You must be at least 18 years of age to purchase from us. By ordering, you confirm you are 18 or over, that you are acquiring the products as a qualified researcher or on behalf of a research institution where applicable, and that your purchase, possession and use of the products is lawful in your jurisdiction.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">2. Research use only</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">All products are supplied strictly for <strong style="color:#0e1420;">in-vitro laboratory and research purposes only</strong>. They are <strong style="color:#0e1420;">not for human or animal consumption</strong> and are not drugs, foods, cosmetics or dietary supplements. They must not be used for any medical, therapeutic, diagnostic, cosmetic or food purpose. You assume full responsibility for the safe handling, storage, use and disposal of the products, and for compliance with all applicable laws, regulations and institutional requirements that apply to you.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">3. Product information</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">We take care to describe products accurately. Stated specifications and purity figures are typical values, and product images are illustrative only. We may correct any errors or inaccuracies and update information at any time without notice.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">4. Certificates of Analysis (COAs)</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">COAs are not routinely provided. Batch-specific or updated third-party testing can be arranged at your request. All such testing is performed externally, and <strong style="color:#0e1420;">the full cost of that testing is payable by you (the customer), not by us</strong>. A COA will only be issued once the requested testing has been completed and paid for.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">5. Pricing &amp; payment</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">Prices are listed in Australian Dollars (AUD) unless stated otherwise and may include or exclude GST as indicated at checkout <strong style="color:#0e1420;">[confirm GST treatment]</strong>. Payments are processed securely by our payment processor (Stripe). We may change prices at any time before you place an order. Shipping charges are calculated and shown at checkout.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">6. Orders &amp; acceptance</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">Your order is an offer to purchase. A contract is formed only when we accept and confirm your order. We may decline or cancel an order at our discretion, including where an item is out of stock, where we suspect the products are intended for human consumption or unlawful use, or for compliance reasons. If we cancel a paid order, we will refund the amount paid for the cancelled items.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">7. Errors, inaccuracies &amp; omissions</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">Occasionally the website may contain typographical errors, inaccuracies or omissions relating to product descriptions, pricing, promotions, shipping charges, transit times or availability. We reserve the right to correct any such errors, and to change or update information or cancel an order if any information was inaccurate, at any time and without prior notice — including after you have submitted your order. If we cancel a paid order because of such an error, we will refund the amount paid.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">8. Shipping, returns &amp; refunds</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">Delivery is governed by our <a href="shipping.html" style="color:#7c3aed;">Shipping Policy</a>, and returns and refunds by our <a href="refunds.html" style="color:#7c3aed;">Refunds &amp; Returns Policy</a>. Nothing in these Terms limits the consumer guarantees that apply under the Australian Consumer Law and cannot be excluded.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">9. Prohibited uses</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0 0 10px;">You may use our website and products for lawful purposes only. You agree not to:</p>
+      <ul style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;padding-left:22px;">
+        <li>use the products on humans or animals, or for any purpose other than in-vitro laboratory research;</li>
+        <li>purchase for onward resale for human consumption, or supply the products to anyone you believe intends to consume them;</li>
+        <li>use the site for any unlawful, fraudulent or malicious purpose, or in breach of any applicable law or regulation;</li>
+        <li>infringe our intellectual property or that of others;</li>
+        <li>introduce viruses or malicious code, or attempt to gain unauthorised access to, interfere with, or disrupt the site;</li>
+        <li>use any automated means to scrape, harvest or collect data or personal information from the site.</li>
+      </ul>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:10px 0 0;">We may suspend or terminate your access if we believe you have breached these Terms.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">10. Assumption of risk &amp; indemnity</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">You use and handle the products entirely at your own risk. To the maximum extent permitted by law, you agree to indemnify us against any claims, liabilities, losses or costs arising from your use, misuse, handling, storage, or onward supply of the products, or your breach of these Terms.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">11. Intellectual property</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">All content on this website — including text, branding, logos, and images — is owned by or licensed to us and may not be copied or reused without our written permission.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">12. Third-party links &amp; services</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">Our website may link to or rely on third-party websites and services (for example, our payment processor). We do not control and are not responsible for the content, accuracy or practices of those third parties. Accessing them is at your own risk, and their own terms and privacy policies apply.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">13. Disclaimers &amp; limitation of liability</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">To the maximum extent permitted by law, the website and products are provided “as is”, and we exclude all implied warranties except those that cannot lawfully be excluded. Our goods come with guarantees that cannot be excluded under the Australian Consumer Law. Where those guarantees apply and are not met, and to the extent the law allows us to limit our liability, our liability is limited (at our option) to replacing or resupplying the goods, or paying the cost of doing so. We are not liable for any indirect, incidental or consequential loss. Nothing in these Terms excludes any liability that cannot be excluded by law.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">14. Termination</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">We may suspend or terminate your access to the website at any time, at our discretion, including where we believe you have breached these Terms. Provisions that by their nature should survive termination — including Intellectual property, Assumption of risk &amp; indemnity, Disclaimers &amp; limitation of liability, and Governing law — will continue to apply. Termination does not affect any amounts owing up to the date of termination.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">15. Governing law</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">These Terms are governed by the laws of <strong style="color:#0e1420;">[STATE/TERRITORY]</strong>, Australia, and you submit to the non-exclusive jurisdiction of the courts of that jurisdiction.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">16. Waiver, entire agreement &amp; assignment</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">Our failure to enforce any provision of these Terms is not a waiver of that provision. These Terms, together with our Privacy Policy, Shipping Policy and Refunds &amp; Returns Policy, form the entire agreement between you and us regarding your use of the website, and supersede any prior agreements. You may not transfer or assign your rights under these Terms without our written consent; we may assign ours to a successor or acquirer of our business.</p>
+    </div>
+
+    <div style="margin-bottom:30px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">17. Changes to these Terms</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">We may update these Terms from time to time. The version in force is the one published on this page at the time you place your order. If any provision is found to be invalid, the remaining provisions continue in effect.</p>
+    </div>
+
+    <div style="margin-bottom:8px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:0 0 12px;">18. Contact</h2>
+      <p style="font-size:15.5px;color:#4b5563;line-height:1.8;margin:0;">Questions about these Terms? Contact us at <a href="mailto:Primalpeplabs@gmail.com" style="color:#7c3aed;">Primalpeplabs@gmail.com</a>.</p>
+    </div>
+  </div>
+
+  <!-- compliance band -->
+  <div style="max-width:1600px;margin:0 auto;padding:0 8vw 56px;">
+    <div style="border:1px solid rgba(124,58,237,.3);background:linear-gradient(90deg,rgba(124,58,237,.09),rgba(34,211,238,.05));border-radius:14px;padding:28px 32px;">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:#7c3aed;">RESEARCH USE ONLY</span>
+      <p style="margin:12px 0 0;font-size:14.5px;color:#4b5563;line-height:1.6;max-width:800px;">All products are sold <strong style="color:#0e1420;">for research purposes only</strong> and are <strong style="color:#0e1420;">not for human consumption</strong>. Not a drug, food, or dietary supplement. Not intended to diagnose, treat, cure or prevent any disease.</p>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div style="padding:44px 8vw;border-top:1px solid rgba(15,23,42,.06);max-width:1600px;margin:0 auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+      <a href="index.html" style="display:flex;align-items:center;gap:11px;">
+        <img src="assets/primal-mark.png?v=7" alt="Primal Labs" style="height:24px;width:auto;display:block;">
+        <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;letter-spacing:.06em;">PRIMAL LABS</span>
+      </a>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#9aa3b0;">© 2026 Primal Labs · For research use only · Not for human consumption</span>
+    </div>
+    <div style="display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;padding-top:20px;border-top:1px solid rgba(15,23,42,.06);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;">
+      <a href="privacy.html" style="color:#7a8494;cursor:pointer;">Privacy Policy</a>
+      <span style="color:#0e1420;">Terms of Service</span>
+      <a href="shipping.html" style="color:#7a8494;cursor:pointer;">Shipping Policy</a>
+      <a href="refunds.html" style="color:#7a8494;cursor:pointer;">Refunds &amp; Returns</a>
+      <a href="legal.html" style="color:#7a8494;cursor:pointer;">Legal Notice</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {};
+  componentDidMount() { this._tryHook(); }
+  componentWillUnmount() { if (this._unsub) this._unsub(); }
+  _tryHook() {
+    if (window.PrimagenCart) {
+      this._unsub = window.PrimagenCart.subscribe(() => this.setState({ _tick: (this.state._tick || 0) + 1 }));
+      this.setState({ _tick: (this.state._tick || 0) + 1 });
+    } else { setTimeout(() => this._tryHook(), 50); }
+  }
+  renderVals() { return { cart: (window.PrimagenCart ? window.PrimagenCart.count() : 0) }; }
+}
+</script>
+</body>
+</html>

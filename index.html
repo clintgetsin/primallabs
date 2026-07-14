@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#ffffff; -webkit-font-smoothing:antialiased; }
+  * { box-sizing:border-box; }
+  a { text-decoration:none; color:inherit; }
+  @keyframes pgGlow { 0%,100%{opacity:.55;transform:translateX(-50%) scale(1)} 50%{opacity:.9;transform:translateX(-50%) scale(1.06)} }
+  @keyframes pgDrift { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+  /* --- responsive / mobile --- */
+  @media (max-width: 1024px) {
+    [style*="repeat(4, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; }
+  }
+  @media (max-width: 760px) {
+    [style*="padding: 22px 8vw"] { flex-wrap: wrap !important; row-gap: 12px !important; padding: 16px 6vw !important; }
+    [style*="gap: 28px; font-size: 15px"] { flex-basis: 100% !important; order: 3 !important; justify-content: center !important; gap: 18px !important; font-size: 14px !important; }
+    [style*="repeat(4, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; gap: 14px !important; }
+    [style*="grid-template-columns: 1fr 1fr"],
+    [style*="grid-template-columns: 1.4fr 1fr"],
+    [style*="grid-template-columns: 1.3fr 1fr"],
+    [style*="grid-template-columns: 1.2fr 1fr"] { grid-template-columns: 1fr !important; gap: 26px !important; }
+    [style*="position: sticky"] { position: static !important; }
+    h1 { font-size: 34px !important; line-height: 1.08 !important; }
+    h2 { font-size: 22px !important; }
+    h3 { font-size: 22px !important; }
+    [style*="padding: 96px 8vw"] { padding: 52px 6vw 44px !important; }
+    [style*="padding: 72px 8vw"] { padding: 44px 6vw !important; }
+    [style*="padding: 64px 8vw"] { padding: 40px 6vw 24px !important; }
+    [style*="padding: 72px 8vw 40px"] { padding: 44px 6vw 24px !important; }
+    [style*="padding: 36px 8vw 64px"] { padding: 24px 6vw 44px !important; }
+    [style*="gap: 56px"] { gap: 22px !important; }
+  }
+</style>
+<script src="cart-store.js"></script>
+</helmet>
+
+<div style="background:#ffffff;color:#0e1420;font-family:'IBM Plex Sans',sans-serif;min-height:100vh;">
+
+  <!-- announcement bar -->
+  <div style="background:#7c3aed;color:#ffffff;text-align:center;padding:9px 8vw;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.14em;">FREE SHIPPING ON ALL ORDERS OVER $200</div>
+
+  <!-- nav -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 8vw;max-width:1600px;margin:0 auto;">
+    <a href="index.html" style="display:flex;align-items:center;gap:11px;">
+      <img src="assets/primal-mark.png?v=7" alt="Primal Labs" style="height:30px;width:auto;display:block;">
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:.08em;">PRIMAL LABS</span>
+    </a>
+    <div style="display:flex;gap:28px;font-size:15px;color:#5b6472;">
+      <a href="products.html" style="cursor:pointer;">Products</a>
+      <a href="testing.html" style="cursor:pointer;">Testing &amp; Quality</a>
+      <a href="contact.html" style="cursor:pointer;">Contact</a>
+    </div>
+    <a href="cart.html" style="font-size:14px;color:#0e1420;border:1px solid rgba(15,23,42,.14);padding:8px 18px;border-radius:999px;cursor:pointer;">Cart · {{ cart }}</a>
+  </div>
+
+  <!-- hero centered glow -->
+  <div style="position:relative;padding:96px 8vw 90px;text-align:center;overflow:hidden;max-width:1600px;margin:0 auto;">
+    <div style="position:absolute;top:40px;left:50%;transform:translateX(-50%);width:640px;height:640px;max-width:90%;background:radial-gradient(circle,rgba(124,58,237,.4),rgba(34,211,238,.12) 40%,transparent 68%);filter:blur(20px);animation:pgGlow 6s ease-in-out infinite;pointer-events:none;"></div>
+    <div style="position:relative;">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.32em;color:#7c3aed;margin-bottom:26px;">PRIMAL LABS</div>
+      <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:76px;line-height:1.02;margin:0 auto 24px;max-width:920px;letter-spacing:-.02em;background:linear-gradient(180deg,#0e1420,#7c3aed);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">The science of peptides, purified.</h1>
+      <p style="font-size:19px;color:#5b6472;max-width:600px;margin:0 auto 40px;line-height:1.6;">Ultra-pure research compounds. Lab-characterized, third-party verified, shipped worldwide.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="products.html" style="background:#7c3aed;color:#ffffff;font-weight:600;font-size:16px;padding:16px 32px;border-radius:999px;box-shadow:0 8px 24px rgba(124,58,237,.28);cursor:pointer;">Shop the catalog</a>
+      </div>
+      <div style="margin:56px auto 0;width:360px;max-width:80%;height:300px;position:relative;display:flex;align-items:center;justify-content:center;">
+        <div style="position:absolute;inset:-4% 8%;background:radial-gradient(closest-side,rgba(124,58,237,.20),rgba(34,211,238,.08) 60%,transparent 78%);filter:blur(6px);"></div>
+        <img src="assets/primal-mark.png?v=7" alt="Primal Labs" style="position:relative;width:100%;height:auto;animation:pgDrift 5s ease-in-out infinite;">
+      </div>
+    </div>
+  </div>
+
+  <!-- trust marquee -->
+  <div style="display:flex;justify-content:center;gap:56px;flex-wrap:wrap;padding:24px 8vw;border-top:1px solid rgba(15,23,42,.06);border-bottom:1px solid rgba(15,23,42,.06);font-family:'IBM Plex Mono',monospace;font-size:13px;color:#7a8494;letter-spacing:.1em;">
+    <span>≥99% HPLC PURITY</span><span style="color:#cbd3dd;">/</span><span>INDEPENDENTLY VERIFIED</span><span style="color:#cbd3dd;">/</span><span>FREE SHIPPING OVER $200</span><span style="color:#cbd3dd;">/</span><span>TRACKED SHIPPING</span>
+  </div>
+
+  <!-- two column feature -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:72px 8vw;max-width:1600px;margin:0 auto;">
+    <a href="products.html" style="position:relative;background:linear-gradient(160deg,#f7faff,#eef4ff);border:1px solid rgba(15,23,42,.09);border-radius:18px;padding:40px;overflow:hidden;cursor:pointer;">
+      <div style="position:absolute;top:-60px;right:-60px;width:240px;height:240px;background:radial-gradient(circle,rgba(124,58,237,.35),transparent 70%);"></div>
+      <div style="position:relative;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7c3aed;letter-spacing:.16em;margin-bottom:16px;">IN STOCK NOW</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:600;margin:0 0 12px;">Ready to ship</h3>
+        <p style="color:#5b6472;font-size:15px;line-height:1.6;margin:0 0 90px;max-width:340px;">Six research peptides in stock now, ready for fast dispatch.</p>
+        <span style="font-size:15px;color:#0e1420;border:1px solid rgba(15,23,42,.18);padding:12px 24px;border-radius:999px;">Shop in-stock</span>
+      </div>
+    </a>
+    <a href="products.html" style="position:relative;background:linear-gradient(160deg,#f1fdff,#e6f9fc);border:1px solid rgba(15,23,42,.09);border-radius:18px;padding:40px;overflow:hidden;cursor:pointer;">
+      <div style="position:absolute;top:-60px;right:-60px;width:240px;height:240px;background:radial-gradient(circle,rgba(34,211,238,.32),transparent 70%);"></div>
+      <div style="position:relative;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#0891b2;letter-spacing:.16em;margin-bottom:16px;">FULL CATALOG</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:600;margin:0 0 12px;">Fourteen compounds</h3>
+        <p style="color:#5b6472;font-size:15px;line-height:1.6;margin:0 0 90px;max-width:340px;">Browse the full research range, including compounds restocking soon.</p>
+        <span style="font-size:15px;color:#0e1420;border:1px solid rgba(15,23,42,.18);padding:12px 24px;border-radius:999px;">View all compounds</span>
+      </div>
+    </a>
+  </div>
+
+  <!-- best sellers -->
+  <div style="padding:0 8vw 72px;max-width:1600px;margin:0 auto;">
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:600;margin:0 0 26px;text-align:center;">Best sellers</h2>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;">
+      <a href="products.html" style="background:#f7f9fc;border:1px solid rgba(15,23,42,.08);border-radius:16px;padding:20px;text-align:center;cursor:pointer;">
+        <div style="height:210px;border-radius:12px;margin-bottom:16px;border:1px solid rgba(15,23,42,.06);overflow:hidden;background:#ffffff;"><img src="assets/vial-RETA.png?v=7" alt="Retatrutide" style="width:100%;height:100%;object-fit:contain;"></div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;">Retatrutide</div>
+        <div style="font-size:13px;color:#7a8494;margin:3px 0 12px;">15mg vial</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;color:#7c3aed;">$150</div>
+      </a>
+      <a href="products.html" style="background:#f7f9fc;border:1px solid rgba(15,23,42,.08);border-radius:16px;padding:20px;text-align:center;cursor:pointer;">
+        <div style="height:210px;border-radius:12px;margin-bottom:16px;border:1px solid rgba(15,23,42,.06);overflow:hidden;background:#ffffff;"><img src="assets/vial-TESA.png?v=7" alt="Tesamorelin" style="width:100%;height:100%;object-fit:contain;"></div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;">Tesamorelin</div>
+        <div style="font-size:13px;color:#7a8494;margin:3px 0 12px;">20mg vial</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;color:#7c3aed;">$185</div>
+      </a>
+      <a href="products.html" style="background:#f7f9fc;border:1px solid rgba(15,23,42,.08);border-radius:16px;padding:20px;text-align:center;cursor:pointer;">
+        <div style="height:210px;border-radius:12px;margin-bottom:16px;border:1px solid rgba(15,23,42,.06);overflow:hidden;background:#ffffff;"><img src="assets/vial-GHK.png?v=7" alt="GHK-Cu" style="width:100%;height:100%;object-fit:contain;"></div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;">GHK-Cu</div>
+        <div style="font-size:13px;color:#7a8494;margin:3px 0 12px;">100mg vial</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;color:#0891b2;">$120</div>
+      </a>
+      <a href="products.html" style="background:#f7f9fc;border:1px solid rgba(15,23,42,.08);border-radius:16px;padding:20px;text-align:center;cursor:pointer;">
+        <div style="height:210px;border-radius:12px;margin-bottom:16px;border:1px solid rgba(15,23,42,.06);overflow:hidden;background:#ffffff;"><img src="assets/vial-BPC.png?v=7" alt="BPC-157" style="width:100%;height:100%;object-fit:contain;"></div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;">BPC-157</div>
+        <div style="font-size:13px;color:#7a8494;margin:3px 0 12px;">10mg vial</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;color:#7c3aed;">$50</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- compliance band -->
+  <div style="margin:0 8vw 56px;max-width:1600px;margin-left:auto;margin-right:auto;">
+    <div style="border:1px solid rgba(124,58,237,.3);background:linear-gradient(90deg,rgba(124,58,237,.09),rgba(34,211,238,.05));border-radius:14px;padding:28px 32px;text-align:center;">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:#7c3aed;">RESEARCH USE ONLY</span>
+      <p style="margin:12px auto 0;font-size:14.5px;color:#4b5563;line-height:1.6;max-width:720px;">Research peptides are sold <strong style="color:#0e1420;">for research purposes only</strong> and are <strong style="color:#0e1420;">not for human consumption</strong>. Not intended to diagnose, treat, cure or prevent any disease.</p>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div style="padding:44px 8vw;border-top:1px solid rgba(15,23,42,.06);max-width:1600px;margin:0 auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+    <div style="display:flex;align-items:center;gap:11px;">
+      <img src="assets/primal-mark.png?v=7" alt="Primal Labs" style="height:24px;width:auto;display:block;">
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;letter-spacing:.06em;">PRIMAL LABS</span>
+    </div>
+    <div style="display:flex;gap:28px;font-size:14px;color:#5b6472;flex-wrap:wrap;"><a href="products.html">Products</a><a href="testing.html">Testing &amp; Quality</a><a href="contact.html">Contact</a></div>
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#9aa3b0;">© 2026 Primal Labs</span>
+    </div>
+    <div style="display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;padding-top:20px;border-top:1px solid rgba(15,23,42,.06);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;">
+      <a href="privacy.html" style="color:#7a8494;cursor:pointer;">Privacy Policy</a>
+      <a href="terms.html" style="color:#7a8494;cursor:pointer;">Terms of Service</a>
+      <a href="shipping.html" style="color:#7a8494;cursor:pointer;">Shipping Policy</a>
+      <a href="refunds.html" style="color:#7a8494;cursor:pointer;">Refunds &amp; Returns</a>
+      <a href="legal.html" style="color:#7a8494;cursor:pointer;">Legal Notice</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {};
+  componentDidMount() { this._tryHook(); }
+  componentWillUnmount() { if (this._unsub) this._unsub(); }
+  _tryHook() {
+    if (window.PrimagenCart) {
+      this._unsub = window.PrimagenCart.subscribe(() => this.setState({ _tick: (this.state._tick || 0) + 1 }));
+      this.setState({ _tick: (this.state._tick || 0) + 1 });
+    } else {
+      setTimeout(() => this._tryHook(), 50);
+    }
+  }
+  renderVals() {
+    return { cart: (window.PrimagenCart ? window.PrimagenCart.count() : 0) };
+  }
+}
+</script>
+</body>
+</html>

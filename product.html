@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#ffffff; -webkit-font-smoothing:antialiased; }
+  * { box-sizing:border-box; }
+  a { text-decoration:none; color:inherit; }
+  a:hover { color:#7c3aed; }
+
+  /* --- responsive / mobile --- */
+  @media (max-width: 1024px) {
+    [style*="repeat(4, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; }
+  }
+  @media (max-width: 760px) {
+    [style*="padding: 22px 8vw"] { flex-wrap: wrap !important; row-gap: 12px !important; padding: 16px 6vw !important; }
+    [style*="gap: 28px; font-size: 15px"] { flex-basis: 100% !important; order: 3 !important; justify-content: center !important; gap: 18px !important; font-size: 14px !important; }
+    [style*="repeat(4, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; gap: 14px !important; }
+    [style*="grid-template-columns: 1fr 1fr"],
+    [style*="grid-template-columns: 1.4fr 1fr"],
+    [style*="grid-template-columns: 1.3fr 1fr"],
+    [style*="grid-template-columns: 1.2fr 1fr"] { grid-template-columns: 1fr !important; gap: 26px !important; }
+    [style*="position: sticky"] { position: static !important; }
+    h1 { font-size: 34px !important; line-height: 1.08 !important; }
+    h2 { font-size: 22px !important; }
+    h3 { font-size: 22px !important; }
+    [style*="padding: 96px 8vw"] { padding: 52px 6vw 44px !important; }
+    [style*="padding: 72px 8vw"] { padding: 44px 6vw !important; }
+    [style*="padding: 64px 8vw"] { padding: 40px 6vw 24px !important; }
+    [style*="padding: 72px 8vw 40px"] { padding: 44px 6vw 24px !important; }
+    [style*="padding: 36px 8vw 64px"] { padding: 24px 6vw 44px !important; }
+    [style*="gap: 56px"] { gap: 22px !important; }
+  }
+</style>
+<script src="cart-store.js"></script>
+</helmet>
+
+<div style="background:#ffffff;color:#0e1420;font-family:'IBM Plex Sans',sans-serif;min-height:100vh;">
+
+  <!-- nav -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 8vw;max-width:1600px;margin:0 auto;border-bottom:1px solid rgba(15,23,42,.06);">
+    <a href="index.html" style="display:flex;align-items:center;gap:11px;">
+      <img src="assets/primal-mark.png?v=7" alt="Primal Labs" style="height:30px;width:auto;display:block;">
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:.08em;">PRIMAL LABS</span>
+    </a>
+    <div style="display:flex;gap:28px;font-size:15px;color:#5b6472;">
+      <a href="index.html" style="cursor:pointer;">Home</a>
+      <a href="products.html" style="cursor:pointer;">Products</a>
+      <a href="testing.html" style="cursor:pointer;">Testing &amp; Quality</a>
+      <a href="contact.html" style="cursor:pointer;">Contact</a>
+    </div>
+    <a href="cart.html" style="font-size:14px;color:#0e1420;border:1px solid rgba(15,23,42,.14);padding:8px 18px;border-radius:999px;cursor:pointer;">Cart · {{ cart }}</a>
+  </div>
+
+  <!-- breadcrumb -->
+  <div style="padding:24px 8vw 0;max-width:1600px;margin:0 auto;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7a8494;letter-spacing:.06em;">
+    <a href="index.html">HOME</a> <span style="color:#cbd3dd;">/</span> <a href="products.html">RESEARCH PEPTIDES</a> <span style="color:#cbd3dd;">/</span> <span style="color:#7c3aed;">{{ name }}</span>
+  </div>
+
+  <!-- product main -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:36px 8vw 64px;max-width:1600px;margin:0 auto;align-items:start;">
+
+    <!-- gallery -->
+    <div style="position:sticky;top:24px;">
+      <div style="height:440px;border-radius:18px;border:1px solid rgba(15,23,42,.1);overflow:hidden;">
+        <sc-if value="{{ imgEl }}" hint-placeholder-val="{{ false }}">{{ imgEl }}</sc-if>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px;">
+        <div style="height:84px;border-radius:11px;border:1px solid rgba(124,58,237,.4);overflow:hidden;"><sc-if value="{{ thumbEl }}" hint-placeholder-val="{{ false }}">{{ thumbEl }}</sc-if></div>
+        <div style="height:84px;border-radius:11px;border:1px solid rgba(15,23,42,.08);background:repeating-linear-gradient(45deg,rgba(15,23,42,.03) 0 10px,transparent 10px 20px);"></div>
+        <div style="height:84px;border-radius:11px;border:1px solid rgba(15,23,42,.08);background:repeating-linear-gradient(45deg,rgba(15,23,42,.03) 0 10px,transparent 10px 20px);"></div>
+        <div style="height:84px;border-radius:11px;border:1px solid rgba(15,23,42,.08);background:repeating-linear-gradient(45deg,rgba(15,23,42,.03) 0 10px,transparent 10px 20px);"></div>
+      </div>
+    </div>
+
+    <!-- info -->
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7a8494;letter-spacing:.06em;">{{ sku }}</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#0891b2;border:1px solid rgba(34,211,238,.35);padding:3px 9px;border-radius:5px;">{{ purityLabel }}</span>
+        <span style="{{ statusStyle }}">{{ statusLabel }}</span>
+      </div>
+      <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:46px;line-height:1.05;margin:0 0 14px;letter-spacing:-.02em;">{{ name }}</h1>
+      <p style="font-size:16px;color:#5b6472;line-height:1.65;margin:0 0 28px;max-width:460px;">{{ desc }}</p>
+
+      <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:28px;">
+        <span style="font-family:'Space Grotesk',sans-serif;font-size:38px;font-weight:600;color:{{ priceColor }};">{{ priceLine }}</span>
+        <span style="font-size:14px;color:#7a8494;">{{ priceNote }}</span>
+      </div>
+
+      <!-- quantity + add -->
+      <div style="display:flex;gap:14px;align-items:stretch;margin-bottom:22px;">
+        <div style="display:flex;align-items:center;border:1px solid rgba(15,23,42,.14);border-radius:10px;overflow:hidden;">
+          <div onClick="{{ dec }}" style="padding:0 18px;font-size:20px;color:#5b6472;cursor:pointer;height:52px;display:flex;align-items:center;">−</div>
+          <div style="width:44px;text-align:center;font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;">{{ qty }}</div>
+          <div onClick="{{ inc }}" style="padding:0 18px;font-size:20px;color:#5b6472;cursor:pointer;height:52px;display:flex;align-items:center;">+</div>
+        </div>
+        <div onClick="{{ add }}" style="{{ addStyle }}">{{ addLabel }}</div>
+      </div>
+      <div style="display:flex;gap:12px;margin-bottom:30px;">
+        <a href="testing.html" style="flex:1;text-align:center;border:1px solid rgba(15,23,42,.14);color:#0e1420;font-weight:500;font-size:15px;border-radius:10px;padding:14px;cursor:pointer;">Testing &amp; COA policy</a>
+      </div>
+
+      <!-- trust bullets -->
+      <div style="border-top:1px solid rgba(15,23,42,.08);padding-top:22px;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;gap:12px;align-items:center;"><div style="width:8px;height:8px;background:#0891b2;border-radius:50%;flex:none;"></div><span style="font-size:14.5px;color:#4b5563;">Independently verified for quality and consistency</span></div>
+        <div style="display:flex;gap:12px;align-items:center;"><div style="width:8px;height:8px;background:#0891b2;border-radius:50%;flex:none;"></div><span style="font-size:14.5px;color:#4b5563;">Batch-specific third-party testing available on request</span></div>
+        <div style="display:flex;gap:12px;align-items:center;"><div style="width:8px;height:8px;background:#0891b2;border-radius:50%;flex:none;"></div><span style="font-size:14.5px;color:#4b5563;">Dispatched within 48 hours of your order</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- specifications -->
+  <div style="padding:0 8vw 56px;max-width:1600px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:48px;">
+      <div>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;margin:0 0 18px;">About this compound</h2>
+        <p style="font-size:15.5px;color:#5b6472;line-height:1.7;margin:0 0 16px;">{{ about1 }}</p>
+        <p style="font-size:15.5px;color:#5b6472;line-height:1.7;margin:0;">{{ about2 }}</p>
+      </div>
+      <div style="background:#f7f9fc;border:1px solid rgba(15,23,42,.08);border-radius:14px;padding:8px 24px;">
+        <div style="display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid rgba(15,23,42,.07);font-family:'IBM Plex Mono',monospace;font-size:13px;"><span style="color:#7a8494;">Compound</span><span>{{ name }}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid rgba(15,23,42,.07);font-family:'IBM Plex Mono',monospace;font-size:13px;"><span style="color:#7a8494;">Presentation</span><span>{{ spec }}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid rgba(15,23,42,.07);font-family:'IBM Plex Mono',monospace;font-size:13px;"><span style="color:#7a8494;">Purity (HPLC)</span><span style="color:#0891b2;">{{ specPurity }}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid rgba(15,23,42,.07);font-family:'IBM Plex Mono',monospace;font-size:13px;"><span style="color:#7a8494;">Form</span><span>{{ specForm }}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid rgba(15,23,42,.07);font-family:'IBM Plex Mono',monospace;font-size:13px;"><span style="color:#7a8494;">Grade</span><span>Research grade</span></div>
+        <div style="display:flex;justify-content:space-between;padding:15px 0;font-family:'IBM Plex Mono',monospace;font-size:13px;"><span style="color:#7a8494;">Storage</span><span>{{ specStorage }}</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- compliance -->
+  <div style="max-width:1600px;margin:0 auto;padding:0 8vw 56px;">
+    <div style="border:1px solid rgba(124,58,237,.3);background:linear-gradient(90deg,rgba(124,58,237,.09),rgba(34,211,238,.05));border-radius:14px;padding:28px 32px;">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:#7c3aed;">RESEARCH USE ONLY</span>
+      <p style="margin:12px 0 0;font-size:14.5px;color:#4b5563;line-height:1.6;max-width:800px;">This product is sold <strong style="color:#0e1420;">for research purposes only</strong> and is <strong style="color:#0e1420;">not for human consumption</strong>. Not a drug, food, or dietary supplement. Not intended to diagnose, treat, cure or prevent any disease. By purchasing you confirm you are a qualified researcher.</p>
+    </div>
+  </div>
+
+  <!-- related -->
+  <div style="padding:0 8vw 64px;max-width:1600px;margin:0 auto;">
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;margin:0 0 22px;">Related compounds</h2>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;">
+      <sc-for list="{{ related }}" as="r" hint-placeholder-count="4">
+        <a href="{{ r.url }}" style="background:#f7f9fc;border:1px solid rgba(15,23,42,.08);border-radius:16px;padding:20px;text-align:center;cursor:pointer;">
+          <div style="height:140px;border-radius:12px;margin-bottom:14px;border:1px solid rgba(15,23,42,.06);overflow:hidden;"><sc-if value="{{ r.imgEl }}" hint-placeholder-val="{{ false }}">{{ r.imgEl }}</sc-if></div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;">{{ r.name }}</div>
+          <div style="font-size:13px;color:#7a8494;margin:3px 0 10px;">{{ r.spec }}</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;color:#7c3aed;">{{ r.price }}</div>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div style="padding:44px 8vw;border-top:1px solid rgba(15,23,42,.06);max-width:1600px;margin:0 auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+    <a href="index.html" style="display:flex;align-items:center;gap:11px;">
+      <img src="assets/primal-mark.png?v=7" alt="Primal Labs" style="height:24px;width:auto;display:block;">
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;letter-spacing:.06em;">PRIMAL LABS</span>
+    </a>
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#9aa3b0;">© 2026 Primal Labs · For research use only · Not for human consumption</span>
+    </div>
+    <div style="display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;padding-top:20px;border-top:1px solid rgba(15,23,42,.06);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;">
+      <a href="privacy.html" style="color:#7a8494;cursor:pointer;">Privacy Policy</a>
+      <a href="terms.html" style="color:#7a8494;cursor:pointer;">Terms of Service</a>
+      <a href="shipping.html" style="color:#7a8494;cursor:pointer;">Shipping Policy</a>
+      <a href="refunds.html" style="color:#7a8494;cursor:pointer;">Refunds &amp; Returns</a>
+      <a href="legal.html" style="color:#7a8494;cursor:pointer;">Legal Notice</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { qty: 1 };
+
+  componentDidMount() { this._tryHook(); }
+  componentWillUnmount() { if (this._unsub) this._unsub(); }
+  _tryHook() {
+    if (window.PrimagenCart) {
+      this._unsub = window.PrimagenCart.subscribe(() => this.setState({ _tick: (this.state._tick || 0) + 1 }));
+      this.setState({ _tick: (this.state._tick || 0) + 1 });
+    } else {
+      setTimeout(() => this._tryHook(), 50);
+    }
+  }
+
+  DETAIL = {
+    RETA:  { desc:'Triple-receptor agonist peptide (GLP-1 / GIP / glucagon) reference compound. Lyophilized powder characterized by HPLC. Supplied for in-vitro laboratory research.', purity:'99.1%', about1:'Retatrutide is a synthetic multi-receptor agonist peptide used as a reference standard in metabolic and receptor-binding research models.' },
+    TESA:  { desc:'Growth-hormone-releasing hormone (GHRH) analog reference peptide. Lyophilized powder characterized by HPLC. Supplied for in-vitro laboratory research.', purity:'98.9%', about1:'Tesamorelin is a synthetic GHRH analog used as a reference standard in endocrine and secretagogue research applications.' },
+    MOTS:  { desc:'Mitochondrial-derived peptide (MOTS-c) reference standard. Lyophilized powder characterized by HPLC. Supplied for in-vitro laboratory research.', purity:'99.0%', about1:'MOTS-c is a mitochondrial-derived peptide used as a reference standard in metabolic and cellular-signalling research.' },
+    BPC:   { desc:'Pentadecapeptide reference compound (Body Protection Compound-157). Lyophilized powder characterized by HPLC and mass spectrometry. Supplied for in-vitro laboratory research.', purity:'99.4%', about1:'BPC-157 is a synthetic pentadecapeptide derived from a partial sequence of body-protection compound found in gastric juice. It is widely used as a reference standard in in-vitro and pre-clinical research settings.' },
+    TB500: { desc:'Thymosin β4-derived peptide fragment reference compound. Lyophilized powder characterized by HPLC. Supplied for in-vitro laboratory research.', purity:'98.7%', about1:'TB-500 is a synthetic fragment related to thymosin β4, used as a reference standard in tissue and cell-migration research models.' },
+    GHK:   { desc:'Copper tripeptide (GHK-Cu) reference compound. Lyophilized powder characterized by HPLC. Supplied for in-vitro laboratory research.', purity:'99.2%', about1:'GHK-Cu is a naturally occurring copper-binding tripeptide used as a reference standard in dermatological and cellular research.' },
+    SS31:  { desc:'Mitochondria-targeted tetrapeptide reference standard. Lyophilized powder characterized by HPLC. Supplied for in-vitro laboratory research.', purity:'98.5%', about1:'SS-31 is a mitochondria-targeted tetrapeptide used as a reference standard in cellular bioenergetics research.' },
+    NAD:   { desc:'Nicotinamide adenine dinucleotide reference compound. Lyophilized powder characterized by HPLC. Supplied for in-vitro laboratory research.', purity:'98.0%', about1:'NAD+ is a coenzyme central to cellular metabolism, supplied as a lyophilized reference compound for in-vitro research.' },
+    IPA:   { desc:'Growth-hormone secretagogue pentapeptide (Ipamorelin) reference standard. Lyophilized powder characterized by HPLC. Supplied for in-vitro laboratory research.', purity:'99.0%', about1:'Ipamorelin is a selective growth-hormone secretagogue pentapeptide used as a reference standard in endocrine research.' },
+    AOD:   { desc:'Modified human growth-hormone fragment (AOD-9604) reference peptide. Lyophilized powder characterized by HPLC. Supplied for in-vitro laboratory research.', purity:'98.8%', about1:'AOD-9604 is a modified fragment of human growth hormone used as a reference standard in metabolic research models.' },
+    CJC:   { desc:'GHRH analog with drug-affinity complex (CJC-1295 / DAC) reference compound. Lyophilized powder characterized by HPLC. Supplied for in-vitro laboratory research.', purity:'98.6%', about1:'CJC-1295 / DAC is a long-acting GHRH analog used as a reference standard in secretagogue research applications.' },
+    EPI:   { desc:'Telomerase-associated tetrapeptide (Epitalon) reference standard. Lyophilized powder characterized by HPLC. Supplied for in-vitro laboratory research.', purity:'99.1%', about1:'Epitalon is a synthetic tetrapeptide used as a reference standard in cellular ageing and telomere research.' },
+    SEL:   { desc:'Heptapeptide research compound (Selank) reference standard. Lyophilized powder characterized by HPLC. Supplied for in-vitro laboratory research.', purity:'99.0%', about1:'Selank is a synthetic heptapeptide used as a reference standard in neuropeptide research applications.' },
+    SEM:   { desc:'Heptapeptide research compound (Semax) reference standard. Lyophilized powder characterized by HPLC. Supplied for in-vitro laboratory research.', purity:'99.2%', about1:'Semax is a synthetic heptapeptide used as a reference standard in neuropeptide and cognitive research applications.' },
+  };
+
+  ABOUT2 = 'Each vial is supplied lyophilized for stability. Reconstitution, handling, and storage should follow standard laboratory protocols. Store lyophilized at −20°C; reconstituted material at 2–8°C.';
+
+  _code() {
+    try {
+      const c = new URLSearchParams(location.search).get('code');
+      if (c && window.PrimagenCart && window.PrimagenCart.CATALOG[c]) return c;
+    } catch (e) {}
+    return 'BPC';
+  }
+
+  inc() { this.setState(s => ({ qty: s.qty + 1 })); }
+  dec() { this.setState(s => ({ qty: Math.max(1, s.qty - 1) })); }
+  add(code) { if (window.PrimagenCart) window.PrimagenCart.add(code, this.state.qty); this.setState({ _tick: (this.state._tick || 0) + 1 }); }
+
+  _img(code, alt, grayed) {
+    return React.createElement('img', {
+      src: 'assets/vial-' + code + '.png?v=7', alt: alt,
+      style: { width:'100%', height:'100%', objectFit:'contain', filter: grayed ? 'grayscale(.4)' : 'none', opacity: grayed ? 0.85 : 1 },
+    });
+  }
+
+  renderVals() {
+    const store = window.PrimagenCart;
+    const cat = store ? store.CATALOG : {};
+    const order = store ? store.ORDER : [];
+    const code = this._code();
+    const p = cat[code] || { name:'', spec:'', price:0, soldOut:false };
+    const d = this.DETAIL[code] || { desc:'', purity:'—', about1:'' };
+    const sold = !!p.soldOut;
+
+    const statusStyle = 'font-family:\'IBM Plex Mono\',monospace;font-size:11px;padding:3px 9px;border-radius:5px;' +
+      (sold ? 'color:#9aa3b0;border:1px solid rgba(15,23,42,.14);' : 'color:#7c3aed;border:1px solid rgba(124,58,237,.4);');
+
+    const addStyle = sold
+      ? 'flex:1;background:#eef1f5;color:#aab2bd;font-weight:600;font-size:16px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:not-allowed;border:1px solid rgba(15,23,42,.08);'
+      : 'flex:1;background:#7c3aed;color:#ffffff;font-weight:600;font-size:16px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 22px rgba(124,58,237,.28);';
+
+    const related = order.filter(c => !cat[c].soldOut && c !== code).slice(0, 4).map(c => ({
+      name: cat[c].name, spec: cat[c].spec, price: '$' + cat[c].price,
+      url: 'product.html?code=' + c,
+      imgEl: this._img(c, cat[c].name, false),
+    }));
+
+    return {
+      cart: (store ? store.count() : 0),
+      name: p.name,
+      spec: p.spec,
+      sku: 'SKU PL-' + code,
+      purityLabel: d.purity + ' HPLC',
+      statusLabel: sold ? 'SOLD OUT' : 'IN STOCK',
+      statusStyle,
+      desc: d.desc,
+      priceLine: sold ? 'Unavailable' : ('$' + p.price),
+      priceColor: sold ? '#9aa3b0' : '#7c3aed',
+      priceNote: sold ? 'currently out of stock' : 'per vial · excl. shipping',
+      imgEl: this._img(code, p.name, sold),
+      thumbEl: this._img(code, p.name, sold),
+      about1: d.about1,
+      about2: this.ABOUT2,
+      specPurity: d.purity,
+      specForm: 'Lyophilized powder',
+      specStorage: '−20°C',
+      related,
+      qty: this.state.qty,
+      inc: () => this.inc(),
+      dec: () => this.dec(),
+      add: sold ? (() => {}) : (() => this.add(code)),
+      addLabel: sold ? 'Sold out' : 'Add to cart',
+      addStyle,
+    };
+  }
+}
+</script>
+</body>
+</html>
