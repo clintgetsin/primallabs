@@ -122,20 +122,9 @@
           </div>
         </sc-for>
 
-        <!-- shipping details -->
+        <!-- shipping method -->
         <div style="margin-top:28px;padding:28px;background:#f7f9fc;border:1px solid rgba(15,23,42,.08);border-radius:14px;">
-          <h3 style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;margin:0 0 20px;">Shipping details</h3>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-            <input ref="{{ emailRef }}" placeholder="Email address" style="grid-column:1/3;background:#ffffff;border:1px solid rgba(15,23,42,.12);border-radius:9px;padding:14px 16px;color:#0e1420;font-size:15px;font-family:'IBM Plex Sans',sans-serif;">
-            <input placeholder="First name" style="background:#ffffff;border:1px solid rgba(15,23,42,.12);border-radius:9px;padding:14px 16px;color:#0e1420;font-size:15px;font-family:'IBM Plex Sans',sans-serif;">
-            <input placeholder="Last name" style="background:#ffffff;border:1px solid rgba(15,23,42,.12);border-radius:9px;padding:14px 16px;color:#0e1420;font-size:15px;font-family:'IBM Plex Sans',sans-serif;">
-            <input placeholder="Institution / company (optional)" style="grid-column:1/3;background:#ffffff;border:1px solid rgba(15,23,42,.12);border-radius:9px;padding:14px 16px;color:#0e1420;font-size:15px;font-family:'IBM Plex Sans',sans-serif;">
-            <input placeholder="Street address" style="grid-column:1/3;background:#ffffff;border:1px solid rgba(15,23,42,.12);border-radius:9px;padding:14px 16px;color:#0e1420;font-size:15px;font-family:'IBM Plex Sans',sans-serif;">
-            <input placeholder="City" style="background:#ffffff;border:1px solid rgba(15,23,42,.12);border-radius:9px;padding:14px 16px;color:#0e1420;font-size:15px;font-family:'IBM Plex Sans',sans-serif;">
-            <input placeholder="Postcode" style="background:#ffffff;border:1px solid rgba(15,23,42,.12);border-radius:9px;padding:14px 16px;color:#0e1420;font-size:15px;font-family:'IBM Plex Sans',sans-serif;">
-          </div>
-
-          <h3 style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;margin:28px 0 16px;">Shipping method</h3>
+          <h3 style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;margin:0 0 16px;">Shipping method</h3>
           <sc-for list="{{ shipOptions }}" as="opt" hint-placeholder-count="2">
             <div onClick="{{ opt.onClick }}" style="{{ opt.style }}">
               <div style="display:flex;align-items:center;gap:14px;">
@@ -149,11 +138,9 @@
             </div>
           </sc-for>
 
-          <h3 style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;margin:28px 0 16px;">Payment</h3>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-            <input placeholder="Card number" style="grid-column:1/3;background:#ffffff;border:1px solid rgba(15,23,42,.12);border-radius:9px;padding:14px 16px;color:#0e1420;font-size:15px;font-family:'IBM Plex Mono',monospace;">
-            <input placeholder="MM / YY" style="background:#ffffff;border:1px solid rgba(15,23,42,.12);border-radius:9px;padding:14px 16px;color:#0e1420;font-size:15px;font-family:'IBM Plex Mono',monospace;">
-            <input placeholder="CVC" style="background:#ffffff;border:1px solid rgba(15,23,42,.12);border-radius:9px;padding:14px 16px;color:#0e1420;font-size:15px;font-family:'IBM Plex Mono',monospace;">
+          <div style="margin-top:22px;display:flex;gap:12px;align-items:flex-start;padding:16px 18px;background:#ffffff;border:1px solid rgba(124,58,237,.2);border-radius:11px;">
+            <div style="width:18px;height:18px;flex:none;border-radius:50%;background:rgba(124,58,237,.12);border:1px solid rgba(124,58,237,.4);margin-top:1px;"></div>
+            <p style="font-size:13.5px;color:#4b5563;line-height:1.6;margin:0;">Your email, delivery address and card details are collected securely on the next step by <strong style="color:#0e1420;">Stripe</strong>. We never see or store your card number.</p>
           </div>
         </div>
       </div>
@@ -321,7 +308,6 @@ class Component extends DCLogic {
       orderNo: this.state.orderNo,
       orderEmail: this.state.orderEmail,
       receipt: this.state.receipt || { lines: [], subtotal:'', shipName:'', shipCost:'', tax:'', total:'' },
-      emailRef: (el) => { this._emailEl = el; },
       subtotal: this.money(subtotalN),
       shipName: shipObj.label,
       shipCost: freeShip ? 'FREE' : this.money(shipObj.price),

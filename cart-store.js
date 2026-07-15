@@ -50,6 +50,74 @@
     var c = load();
     c[sku] = (c[sku] || 0) + qty;
     persist(c);
+    toast(sku, qty);
+  }
+
+  // ---- Added-to-cart toast (works on every page that loads this file) ----
+  var toastTimer = null;
+  function toast(sku, qty) {
+    if (typeof document === 'undefined') return;
+    var item = CATALOG[sku] || { name: 'Item', spec: '' };
+    var el = document.getElementById('pl-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'pl-toast';
+      el.style.cssText = 'position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);' +
+        'z-index:99999;display:flex;align-items:center;gap:14px;padding:12px 20px 12px 12px;border-radius:14px;' +
+        "font-family:'IBM Plex Sans',-apple-system,sans-serif;color:#0e1420;" +
+        'background:#ffffff;border:1px solid rgba(15,23,42,.1);box-shadow:0 16px 40px rgba(15,23,42,.2);' +
+        'opacity:0;pointer-events:none;transition:opacity .25s ease, transform .25s ease;max-width:92vw;';
+
+      var thumb = document.createElement('div');
+      thumb.id = 'pl-toast-thumb';
+      thumb.style.cssText = 'width:52px;height:52px;flex:none;border-radius:10px;overflow:hidden;' +
+        'background:#f7f9fc;border:1px solid rgba(15,23,42,.08);position:relative;';
+      var thumbImg = document.createElement('img');
+      thumbImg.id = 'pl-toast-img';
+      thumbImg.style.cssText = 'width:100%;height:100%;object-fit:contain;display:block;';
+      thumb.appendChild(thumbImg);
+
+      var badge = document.createElement('span');
+      badge.style.cssText = 'position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;' +
+        'display:flex;align-items:center;justify-content:center;border-radius:999px;background:#7c3aed;' +
+        "color:#fff;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;box-shadow:0 2px 6px rgba(124,58,237,.4);";
+      badge.id = 'pl-toast-badge';
+      thumb.appendChild(badge);
+
+      var body = document.createElement('div');
+      body.style.cssText = 'display:flex;flex-direction:column;gap:2px;padding-right:4px;';
+      var eyebrow = document.createElement('span');
+      eyebrow.style.cssText = "font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;color:#7c3aed;";
+      eyebrow.textContent = 'ADDED TO CART';
+      var name = document.createElement('span');
+      name.id = 'pl-toast-name';
+      name.style.cssText = "font-family:'Space Grotesk',-apple-system,sans-serif;font-size:15px;font-weight:600;line-height:1.2;";
+      var spec = document.createElement('span');
+      spec.id = 'pl-toast-spec';
+      spec.style.cssText = 'font-size:12.5px;color:#7a8494;';
+      body.appendChild(eyebrow);
+      body.appendChild(name);
+      body.appendChild(spec);
+
+      el.appendChild(thumb);
+      el.appendChild(body);
+      document.body.appendChild(el);
+    }
+    var img = document.getElementById('pl-toast-img');
+    img.src = 'assets/vial-' + sku + '.png?v=7';
+    img.alt = item.name;
+    document.getElementById('pl-toast-badge').textContent = '×' + (load()[sku] || qty);
+    document.getElementById('pl-toast-name').textContent = item.name;
+    document.getElementById('pl-toast-spec').textContent = item.spec || '';
+    requestAnimationFrame(function () {
+      el.style.opacity = '1';
+      el.style.transform = 'translateX(-50%) translateY(0)';
+    });
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.style.opacity = '0';
+      el.style.transform = 'translateX(-50%) translateY(20px)';
+    }, 2400);
   }
   function setQty(sku, qty) {
     var c = load();
