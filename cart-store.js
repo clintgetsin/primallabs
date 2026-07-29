@@ -6,8 +6,8 @@
     'RETA':  { name: 'Retatrutide',      price: 150, spec: '15mg vial',  accent: 'blue', soldOut: false },
     'TESA':  { name: 'Tesamorelin',      price: 185, spec: '20mg vial',  accent: 'blue', soldOut: false },
     'MOTS':  { name: 'MOTS-c',           price: 80,  spec: '10mg vial',  accent: 'blue', soldOut: false },
-    'BPC':   { name: 'BPC-157',          price: 50,  spec: '10mg vial',  accent: 'blue', soldOut: false },
-    'TB500': { name: 'TB-500',           price: 90,  spec: '10mg vial',  accent: 'blue', soldOut: false },
+    'BPC':   { name: 'BPC-157',          price: 65,  spec: '10mg vial',  accent: 'blue', soldOut: false },
+    'TB500': { name: 'TB-500',           price: 95,  spec: '10mg vial',  accent: 'blue', soldOut: false },
     'GHK':   { name: 'GHK-Cu',           price: 120, spec: '100mg vial', accent: 'cyan', soldOut: false },
 
     'SS31':  { name: 'SS-31',            price: 0, spec: '10mg vial',  accent: 'blue', soldOut: true },

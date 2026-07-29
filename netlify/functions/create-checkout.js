@@ -7,8 +7,8 @@ const CATALOG = {
   RETA:  { name: 'Retatrutide 15mg',      price: 150 },
   TESA:  { name: 'Tesamorelin 20mg',      price: 185 },
   MOTS:  { name: 'MOTS-c 10mg',           price: 80  },
-  BPC:   { name: 'BPC-157 10mg',          price: 50  },
-  TB500: { name: 'TB-500 10mg',           price: 90  },
+  BPC:   { name: 'BPC-157 10mg',          price: 65  },
+  TB500: { name: 'TB-500 10mg',           price: 95  },
   GHK:   { name: 'GHK-Cu 100mg',          price: 120 },
 };
 
