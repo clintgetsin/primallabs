@@ -3,8 +3,8 @@
 
   // In-stock and sold-out catalog. Sold-out items cannot be added to cart.
   var CATALOG = {
-    'RETA':  { name: 'Retatrutide',      price: 150, spec: '15mg vial',  accent: 'blue', soldOut: false },
-    'TESA':  { name: 'Tesamorelin',      price: 185, spec: '20mg vial',  accent: 'blue', soldOut: false },
+    'RETA':  { name: 'Retatrutide',      price: 100, spec: '15mg vial',  accent: 'blue', soldOut: false },
+    'TESA':  { name: 'Tesamorelin',      price: 125, spec: '20mg vial',  accent: 'blue', soldOut: false },
     'MOTS':  { name: 'MOTS-c',           price: 80,  spec: '10mg vial',  accent: 'blue', soldOut: false },
     'BPC':   { name: 'BPC-157',          price: 65,  spec: '10mg vial',  accent: 'blue', soldOut: false },
     'TB500': { name: 'TB-500',           price: 95,  spec: '10mg vial',  accent: 'blue', soldOut: false },

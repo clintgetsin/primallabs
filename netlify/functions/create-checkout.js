@@ -4,8 +4,8 @@ const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
 // Server-side price list (AUD, GST-inclusive) — the client is never trusted for prices.
 const CATALOG = {
-  RETA:  { name: 'Retatrutide 15mg',      price: 150 },
-  TESA:  { name: 'Tesamorelin 20mg',      price: 185 },
+  RETA:  { name: 'Retatrutide 15mg',      price: 100 },
+  TESA:  { name: 'Tesamorelin 20mg',      price: 125 },
   MOTS:  { name: 'MOTS-c 10mg',           price: 80  },
   BPC:   { name: 'BPC-157 10mg',          price: 65  },
   TB500: { name: 'TB-500 10mg',           price: 95  },
